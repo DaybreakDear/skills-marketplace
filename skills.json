@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "description": "Software development workflows packaged as one Agent Skill with subskills.",
+      "source": "https://github.com/DaybreakDear/superpowers",
+      "agents": ["pi", "dsh", "codex", "claude-code"],
+      "license": "MIT"
+    },
+    {
+      "id": "self-improving-agent",
+      "name": "Self-Improving Agent",
+      "description": "Keeps reusable verified lessons in global and project AGENTS.md files.",
+      "source": "https://github.com/DaybreakDear/self-improving-agent",
+      "agents": ["pi", "dsh"],
+      "license": "MIT-0"
+    }
+  ]
+}
