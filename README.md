@@ -7,15 +7,15 @@
 | Skill | 简介 | 适用 Agent | 来源 |
 | --- | --- | --- | --- |
 | [superpowers](https://github.com/DaybreakDear/superpowers) | 软件开发工作流与子技能集合 | Pi、DSH、Codex、Claude Code 等（部分子技能可能依赖特定环境） | [DaybreakDear/superpowers](https://github.com/DaybreakDear/superpowers) |
-| [self-improving-agent](https://github.com/DaybreakDear/self-improving-agent) | 将已验证的经验记录到全局或项目级 `AGENTS.md` | Pi、DSH 及其他支持 Agent Skills / AGENTS.md 的工具（读取规则因工具而异） | [DaybreakDear/self-improving-agent](https://github.com/DaybreakDear/self-improving-agent) |
+| [self-improving-agent](https://github.com/DaybreakDear/self-improving-agent) | 将已验证的经验记录到全局或项目级 `AGENTS.md` | Pi、DSH 及其他支持 Agent Skills / AGENTS.md 的工具（读取规则因工具而异） | **暂为私有，需授权访问**；[仓库](https://github.com/DaybreakDear/self-improving-agent) |
 
 ## 收录规范
 
-- `skills.json` 为机器可读目录；`id` 唯一，`source` 指向原始仓库，`agents` 列出已知可用的宿主。
+- `skills.json` 为机器可读目录；`id` 唯一，`source` 指向原始仓库，`agents` 列出已知可用的宿主，`visibility` 标明公开可安装或暂需授权。
 - `agents` 不是兼容性保证；请检查上游 README。未验证的宿主不应填写。
 - 不要提交本机 Skill 副本、配置、会话、密钥或运行产物；只在上游仓库维护代码和更新。
 - 贡献新条目：补充上游链接、简短描述、适用 Agent 和许可证，并运行 `node scripts/validate.mjs`。
 
-Pi 中安装 Skill 后，可用 `/skill:<name>` 显式调用；允许自动选择与否由该 Skill 的 `SKILL.md` frontmatter 控制。索引本身不修改 Pi 配置。
+Pi 中安装 Skill 后，可用 `/skill:<name>` 显式调用；允许自动选择与否由该 Skill 的 `SKILL.md` frontmatter 控制。索引本身不修改 Pi 配置。私有条目待原仓库旧提交清理完毕再公开，目前不保证第三方可以安装。
 
 [插件索引：agent-plugins](https://github.com/DaybreakDear/agent-plugins)

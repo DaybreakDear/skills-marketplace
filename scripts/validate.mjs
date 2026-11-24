@@ -14,6 +14,7 @@ for (const entry of catalog[key]) {
   if (ids.has(entry.id)) fail(`duplicate id: ${entry.id}`);
   ids.add(entry.id);
   if (!entry.name || !entry.description || !entry.license) fail(`missing field: ${entry.id}`);
+  if (key === 'skills' && !['public', 'private'].includes(entry.visibility)) fail(`invalid visibility: ${entry.id}`);
   if (!/^https:\/\/github\.com\/[^/]+\/[^/]+/.test(entry.source ?? '')) fail(`invalid source: ${entry.id}`);
   if (!Array.isArray(entry.agents) || !entry.agents.length || new Set(entry.agents).size !== entry.agents.length) fail(`invalid agents: ${entry.id}`);
   if (key === 'plugins') {
