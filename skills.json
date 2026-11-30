@@ -15,9 +15,18 @@
       "name": "Self-Improving Agent",
       "description": "Keeps reusable verified lessons in global and project AGENTS.md files.",
       "source": "https://github.com/DaybreakDear/self-improving-agent",
-      "visibility": "private",
+      "visibility": "public",
       "agents": ["pi", "dsh"],
       "license": "MIT-0"
+    },
+    {
+      "id": "ponytail",
+      "name": "Ponytail",
+      "description": "Lazy senior dev mode skill suite: minimal complete changes, code review, repo audit, and shortcut debt tracking.",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "visibility": "public",
+      "agents": ["pi", "claude-code", "codex", "opencode"],
+      "license": "MIT"
     }
   ]
 }
