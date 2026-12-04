@@ -27,6 +27,15 @@
       "visibility": "public",
       "agents": ["pi", "claude-code", "codex", "opencode"],
       "license": "MIT"
+    },
+    {
+      "id": "grill-me",
+      "name": "Grill Me",
+      "description": "Manual requirements interview to clarify scope, behavior, and acceptance criteria before implementation.",
+      "source": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me",
+      "visibility": "public",
+      "agents": ["pi", "claude-code"],
+      "license": "MIT"
     }
   ]
 }
