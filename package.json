@@ -1,0 +1,11 @@
+{
+  "name": "daybreakdear-skills-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "pi": {
+    "skills": [
+      "skills/superpowers/SKILL.md",
+      "skills/self-improving-agent/SKILL.md"
+    ]
+  }
+}
