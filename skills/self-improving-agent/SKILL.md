@@ -1,7 +1,7 @@
 ---
 name: self-improving-agent
 description: "Captures and maintains learnings, errors, and corrections. Use when a command fails, the user corrects an assumption, a capability is missing, knowledge is outdated, or a better approach is found. Review relevant saved guidance before major tasks, reuse, and promotion; revalidate it according to what could change and how quickly."
-version: "4.2.1"
+version: "4.2.2"
 ---
 
 # Self-Improvement Skill
@@ -15,11 +15,11 @@ This edition writes **two memory files** and nothing else: a global and a projec
 | Scope | File | Contents |
 |-------|------|----------|
 | Universal | `~/.agents/AGENTS.md` | 通用 Learning + 通用工程教训 |
-| Project | `<project-root>/.agent/AGENTS.md` | 项目 Learning + 项目教训 |
+| Project | `<project-root>/.agents/AGENTS.md` | 项目 Learning + 项目教训 |
 
 - **Read both before major tasks.** The universal file lives in the agents home (`~/.agents`). Pi can load it through a symlink at `~/.pi/agent/AGENTS.md`; other harnesses may need an equivalent global context file. The project file lives inside the repo and may need to be read explicitly.
-- **Project root** = nearest ancestor directory containing `.git`; if there is none, the current working directory. Create `.agent/` on first use.
-- **Make the project file readable by other agents.** `.agent/AGENTS.md` is not automatically loaded by every harness; when necessary, add a pointer in the repo-root `AGENTS.md` or equivalent context file: `Read .agent/AGENTS.md before coding in this repo.`
+- **Project root** = nearest ancestor directory containing `.git`; if there is none, the current working directory. Create `.agents/` on first use.
+- **Make the project file readable by other agents.** `.agents/AGENTS.md` is not automatically loaded by every harness; when necessary, add a pointer in the repo-root `AGENTS.md` or equivalent context file: `Read .agents/AGENTS.md before coding in this repo.`
 - These files are injected into prompts. One entry = 1–3 lines, rule first. Never paste transcripts, full logs, or secrets.
 
 ## Classify before you write
@@ -52,8 +52,8 @@ EOF
 
 # project file
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-mkdir -p "$ROOT/.agent"
-[ -f "$ROOT/.agent/AGENTS.md" ] || cat > "$ROOT/.agent/AGENTS.md" <<'EOF'
+mkdir -p "$ROOT/.agents"
+[ -f "$ROOT/.agents/AGENTS.md" ] || cat > "$ROOT/.agents/AGENTS.md" <<'EOF'
 # 项目经验 · AGENTS
 
 > 本项目所有 agent 读取；由 self-improving-agent 维护。跨项目通用内容写 ~/.agents/AGENTS.md。
@@ -64,8 +64,8 @@ mkdir -p "$ROOT/.agent"
 EOF
 
 # pointer in repo-root AGENTS.md (append once)
-grep -q "\.agent/AGENTS\.md" "$ROOT/AGENTS.md" 2>/dev/null || \
-  printf '\n- Read `.agent/AGENTS.md` before coding in this repo.\n' >> "$ROOT/AGENTS.md"
+grep -q "\.agents/AGENTS\.md" "$ROOT/AGENTS.md" 2>/dev/null || \
+  printf '\n- Read `.agents/AGENTS.md` before coding in this repo.\n' >> "$ROOT/AGENTS.md"
 ```
 
 On non-Pi harnesses, configure the global context file as required by the harness; do not assume `~/.agents/AGENTS.md` is discovered automatically.
@@ -89,7 +89,7 @@ Add content **under the existing heading** — never replace other entries, neve
 Search before appending:
 
 ```bash
-grep -n "关键词" "$HOME/.agents/AGENTS.md" "$ROOT/.agent/AGENTS.md"
+grep -n "关键词" "$HOME/.agents/AGENTS.md" "$ROOT/.agents/AGENTS.md"
 ```
 
 - Same rule already present → do not add a second entry: append `（复现 ×N，最后 YYYY-MM-DD）` to that line, and add the new evidence if it differs.

@@ -12,7 +12,7 @@ Illustrative only — not evidence about your environment. See `SKILL.md` for th
 
 ## Project learning
 
-`<project-root>/.agent/AGENTS.md` → `## 项目 Learning`
+`<project-root>/.agents/AGENTS.md` → `## 项目 Learning`
 
 ```markdown
 - [LRN-20260702-002] Run `pnpm tsc --noEmit` before pushing; CI fails on type errors. 依据: CI log run #42 · 验证: 2026-07-02 local check caught 1 error

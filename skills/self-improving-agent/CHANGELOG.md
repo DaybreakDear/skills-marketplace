@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.2.2
+
+- Project record locations use `<project-root>/.agents/AGENTS.md` (plural `.agents/`) in all scripts and docs; create `.agents/` on first use. Global record location `~/.agents/AGENTS.md` is unchanged.
+
 ## 4.2.1
 
 - Keep the portable `AGENTS.md` workflow with a global file and a project file.

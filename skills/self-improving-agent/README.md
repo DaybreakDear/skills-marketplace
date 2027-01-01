@@ -7,7 +7,7 @@ A portable Agent Skill for recording verified, reusable learnings and engineerin
 | Scope | Path | Purpose |
 | --- | --- | --- |
 | Global | `~/.agents/AGENTS.md` | Cross-project guidance |
-| Project | `<project-root>/.agent/AGENTS.md` | Project-specific guidance |
+| Project | `<project-root>/.agents/AGENTS.md` | Project-specific guidance |
 
 No other memory files or logging hooks are installed. `SKILL.md` describes when and how to record and revalidate rules.
 
@@ -23,7 +23,7 @@ mkdir -p ~/.agents ~/.pi/agent
 [ -e ~/.pi/agent/AGENTS.md ] || ln -s ~/.agents/AGENTS.md ~/.pi/agent/AGENTS.md
 ```
 
-Pi does **not** automatically read `<project-root>/.agent/AGENTS.md`; explicitly read it when needed, or put a pointer in a trusted root `AGENTS.md`. Other agents may use different global context paths; see their own documentation.
+Pi does **not** automatically read `<project-root>/.agents/AGENTS.md`; explicitly read it when needed, or put a pointer in a trusted root `AGENTS.md`. Other agents may use different global context paths; see their own documentation.
 
 ## License
 
